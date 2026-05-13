@@ -16,14 +16,22 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: |
-          8.x
           9.x
+          10.x
     - name: Restore
       run: |
-        dotnet restore Pek.MDB/Pek.MDB.csproj
-    - name: Build
+        dotnet restore DH.Magicodes.IE.Core/DH.Magicodes.IE.Core.csproj
+        dotnet restore DH.Magicodes.IE.EPPlus/DH.Magicodes.IE.EPPlus.csproj
+        dotnet restore DH.Magicodes.IE.Excel/DH.Magicodes.IE.Excel.csproj
+        dotnet restore DH.Magicodes.IE.Pdf/DH.Magicodes.IE.Pdf.csproj
+        dotnet restore DH.Magicodes.IE.Word/DH.Magicodes.IE.Word.csproj
+    - name: Pack
       run: |
-        dotnet pack --no-restore --version-suffix $(date "+%Y.%m%d") -c Release -o out Pek.MDB/Pek.MDB.csproj
+        dotnet pack --no-restore --version-suffix $(date "+%Y.%m%d") -c Release -o out DH.Magicodes.IE.Core/DH.Magicodes.IE.Core.csproj
+        dotnet pack --no-restore --version-suffix $(date "+%Y.%m%d") -c Release -o out DH.Magicodes.IE.EPPlus/DH.Magicodes.IE.EPPlus.csproj
+        dotnet pack --no-restore --version-suffix $(date "+%Y.%m%d") -c Release -o out DH.Magicodes.IE.Excel/DH.Magicodes.IE.Excel.csproj
+        dotnet pack --no-restore --version-suffix $(date "+%Y.%m%d") -c Release -o out DH.Magicodes.IE.Pdf/DH.Magicodes.IE.Pdf.csproj
+        dotnet pack --no-restore --version-suffix $(date "+%Y.%m%d") -c Release -o out DH.Magicodes.IE.Word/DH.Magicodes.IE.Word.csproj
     - name: Publish
       run: |
         dotnet nuget push ./out/*.nupkg --skip-duplicate --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.nugetKey }}

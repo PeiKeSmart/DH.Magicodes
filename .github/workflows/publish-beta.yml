@@ -4,11 +4,19 @@ on:
   push:
     branches: [ main ]
     paths:
-        - 'Pek.MDB/**'
+        - 'DH.Magicodes.IE.Core/**'
+        - 'DH.Magicodes.IE.EPPlus/**'
+        - 'DH.Magicodes.IE.Excel/**'
+        - 'DH.Magicodes.IE.Pdf/**'
+        - 'DH.Magicodes.IE.Word/**'
   pull_request:
     branches: [ main ]
     paths:
-        - 'Pek.MDB/**'
+        - 'DH.Magicodes.IE.Core/**'
+        - 'DH.Magicodes.IE.EPPlus/**'
+        - 'DH.Magicodes.IE.Excel/**'
+        - 'DH.Magicodes.IE.Pdf/**'
+        - 'DH.Magicodes.IE.Word/**'
   workflow_dispatch:
 
 jobs:
@@ -21,8 +29,8 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: |
-          8.x
           9.x
+          10.x
     - name: Get Version
       run: echo "VERSION=$(date '+%Y.%m%d-beta%H%M')" >> $GITHUB_ENV
     - name: Build
@@ -30,10 +38,13 @@ jobs:
         dotnet build -c Release --version-suffix ${{ env.VERSION }}
     - name: Pack
       run: |
-        dotnet pack --no-build --version-suffix ${{ env.VERSION }} -c Release -o out Pek.MDB/Pek.MDB.csproj
+        dotnet pack --no-build --version-suffix ${{ env.VERSION }} -c Release -o out DH.Magicodes.IE.Core/DH.Magicodes.IE.Core.csproj
+        dotnet pack --no-build --version-suffix ${{ env.VERSION }} -c Release -o out DH.Magicodes.IE.EPPlus/DH.Magicodes.IE.EPPlus.csproj
+        dotnet pack --no-build --version-suffix ${{ env.VERSION }} -c Release -o out DH.Magicodes.IE.Excel/DH.Magicodes.IE.Excel.csproj
+        dotnet pack --no-build --version-suffix ${{ env.VERSION }} -c Release -o out DH.Magicodes.IE.Pdf/DH.Magicodes.IE.Pdf.csproj
+        dotnet pack --no-build --version-suffix ${{ env.VERSION }} -c Release -o out DH.Magicodes.IE.Word/DH.Magicodes.IE.Word.csproj
 
     - name: Publish
       run: |
-        #dotnet nuget push ./out/*.nupkg --skip-duplicate --source https://nuget.pkg.github.com/PeiKeSmart/index.json --api-key ${{ github.token }}
         dotnet nuget push ./out/*.nupkg --skip-duplicate --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.nugetKey }}
         dotnet nuget push ./out/*.nupkg --skip-duplicate --source https://nuget.chuangchu.net/v3/index.json --api-key ${{ secrets.mynugetKey }}
