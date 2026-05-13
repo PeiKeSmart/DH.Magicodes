@@ -7,5 +7,9 @@
     <File Path="NuGet.config" />
     <File Path="Readme.MD" />
   </Folder>
-  <Project Path="DH.Magicodes/DH.Magicodes.csproj" />
+  <Project Path="DH.Magicodes.IE.Core/DH.Magicodes.IE.Core.csproj" />
+  <Project Path="DH.Magicodes.IE.EPPlus/DH.Magicodes.IE.EPPlus.csproj" />
+  <Project Path="DH.Magicodes.IE.Excel/DH.Magicodes.IE.Excel.csproj" />
+  <Project Path="DH.Magicodes.IE.Pdf/DH.Magicodes.IE.Pdf.csproj" />
+  <Project Path="DH.Magicodes.IE.Word/DH.Magicodes.IE.Word.csproj" />
 </Solution>
